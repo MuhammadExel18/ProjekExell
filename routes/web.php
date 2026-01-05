@@ -12,7 +12,7 @@ use App\Http\Controllers\TindakLanjutController;
 use App\Http\Controllers\PenilaianLayananController;
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('dashboard');
 });
 Route::get('/anggota', function () {
     return view('anggota');

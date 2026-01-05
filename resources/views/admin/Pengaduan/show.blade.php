@@ -79,12 +79,16 @@
                 </div>
             </div>
 
-            <div class="mt-3 text-center">
-                <a href="{{ route('pengaduan.edit', $dataPengaduan->id) }}"
-                   class="btn btn-info text-white rounded-pill px-4">
-                    <i class="fas fa-edit me-1"></i> Edit Data
-                </a>
-            </div>
+            {{-- EDIT --}}
+                @auth
+                    @if(Auth::user()->role === 'admin')
+                            <a href="{{ route('pengaduan.edit', $dataPengaduan->id) }}"
+                                class="btn btn-sm btn-primary px-3"
+                                style="border-radius: 30px;">
+                                    <i class="fas fa-edit me-1"></i> Edit Data
+                            </a>
+                    @endif
+                @endauth
         </div>
         {{-- CARD UPLOAD FILE --}}
         <div class="course-item bg-light shadow-sm rounded-3 p-4 mb-4">
@@ -146,36 +150,34 @@
                                 </p>
 
                                 <div class="d-flex justify-content-center gap-2">
+                                    @auth
+                                        @if(Auth::user()->role === 'admin')
+                                            <a href="{{ $file->file_url }}" target="_blank"
+                                            class="btn btn-sm btn-info text-white rounded-pill">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
 
-                                    <a href="{{ $file->file_url }}" target="_blank"
-                                       class="btn btn-sm btn-info text-white rounded-pill">
-                                        <i class="fas fa-eye"></i>
-                                    </a>
+                                            <a href="{{ $file->file_url }}" download
+                                            class="btn btn-sm btn-success rounded-pill">
+                                                <i class="fas fa-download"></i>
+                                            </a>
 
-                                    <a href="{{ $file->file_url }}" download
-                                       class="btn btn-sm btn-success rounded-pill">
-                                        <i class="fas fa-download"></i>
-                                    </a>
+                                            <form action="{{ route('pengaduan.delete-file', [$dataPengaduan->id, $file->id]) }}"
+                                                method="POST" onsubmit="return confirm('Hapus file ini?')">
+                                                @csrf
+                                                @method('DELETE')
 
-                                    <form action="{{ route('pengaduan.delete-file', [$dataPengaduan->id, $file->id]) }}"
-                                          method="POST" onsubmit="return confirm('Hapus file ini?')">
-                                        @csrf
-                                        @method('DELETE')
-
-                                        <button class="btn btn-sm btn-danger rounded-pill">
-                                            <i class="fas fa-trash"></i>
-                                        </button>
-                                    </form>
-
+                                                <button class="btn btn-sm btn-danger rounded-pill">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </form>
+                                        @endif
+                                    @endauth
                                 </div>
-
                             </div>
                         </div>
-
                     @endforeach
-
                 </div>
-
             @else
                 <div class="text-center py-4">
                     <i class="fas fa-folder-open fa-3x text-muted mb-3"></i>

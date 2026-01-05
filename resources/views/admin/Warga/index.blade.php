@@ -52,12 +52,15 @@
         </form>
 
         {{-- Tambah Warga --}}
-        <div class="mb-2">
-            <a href="{{ route('warga.create') }}" class="btn btn-success text-white">
-                <i class="fas fa-plus-circle me-1"></i> Tambah Data Warga
-            </a>
-        </div>
-
+        @auth
+            @if(Auth::user()->role === 'admin')
+                <a href="{{ route('warga.create', $item->id) }}"
+                    class="btn btn-success text-white"
+                    style="border-radius: 30px;">
+                        <i class="fas fa-plus-circle me-1"></i> Tambah Data Warga
+                </a>
+            @endif
+        @endauth
     </div>
     {{-- END BAR ATAS --}}
 
@@ -122,11 +125,15 @@
                         <div class="d-flex justify-content-center align-items-center gap-3 py-3 border-top">
 
                             {{-- EDIT --}}
-                            <a href="{{ route('warga.edit', $item->warga_id) }}"
-                                class="btn btn-sm btn-primary px-3"
-                                style="border-radius: 30px;">
-                                <i class="fas fa-edit me-1"></i> Edit
-                            </a>
+                            @auth
+                                @if(Auth::user()->role === 'admin')
+                                    <a href="{{ route('warga.edit', $item->id) }}"
+                                        class="btn btn-sm btn-primary px-3"
+                                        style="border-radius: 30px;">
+                                        <i class="fas fa-edit me-1"></i> Edit
+                                    </a>
+                                @endif
+                            @endauth
 
                             {{-- DETAIL (TENGAH) --}}
                             <a href="{{ route('warga.show', $item->warga_id) }}"
@@ -136,16 +143,20 @@
                             </a>
 
                             {{-- DELETE --}}
-                            <form action="{{ route('warga.destroy', $item->warga_id) }}" method="POST"
-                                onsubmit="return confirm('Yakin ingin menghapus data warga ini?')">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit"
-                                        class="btn btn-sm btn-danger px-3"
-                                        style="border-radius: 30px;">
-                                    <i class="fas fa-trash-alt me-1"></i> Hapus
-                                </button>
-                            </form>
+                            @auth
+                                @if(Auth::user()->role === 'admin')
+                                    <form action="{{ route('warga.destroy', $item->id) }}" method="POST"
+                                        onsubmit="return confirm('Yakin ingin menghapus data warga ini?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit"
+                                                class="btn btn-sm btn-danger px-3"
+                                                style="border-radius: 30px;">
+                                            <i class="fas fa-trash-alt me-1"></i> Hapus
+                                        </button>
+                                    </form>
+                                @endif
+                            @endauth
                         </div>
                     </div>
                 </div>
