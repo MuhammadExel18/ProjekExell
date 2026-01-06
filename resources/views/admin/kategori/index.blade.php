@@ -18,7 +18,7 @@
     @endif
 
     {{-- BAR ATAS: PAGINATE + SEARCH + CLEAR + TAMBAH KATEGORI --}}
-    <div class="d-flex justify-content-between align-items-center flex-wrap px-4 mb-4">
+    <div class="d-flex justify-content-center align-items-center flex-wrap px-4 mb-4">
 
         {{-- Pagination kiri --}}
         <div class="mb-2">
@@ -45,14 +45,17 @@
                 Clear Filter
             </a>
         </form>
-
+        
         {{-- Tambah Kategori --}}
-        <div class="mb-2">
-            <a href="{{ route('kategori.create') }}" class="btn btn-success text-white">
-                <i class="fas fa-plus-circle me-1"></i> Tambah Kategori
-            </a>
-        </div>
-
+        @auth
+            @if(Auth::user()->role === 'admin')
+                <div class="mb-2">
+                    <a href="{{ route('kategori.create') }}" class="btn btn-success text-white">
+                        <i class="fas fa-plus-circle me-1"></i> Tambah Kategori
+                    </a>
+                </div>
+            @endif
+        @endauth
     </div>
     {{-- END BAR ATAS --}}
 
@@ -69,27 +72,30 @@
                             </div>
                             <p class="mb-3 text-muted">Prioritas: <strong>{{ $item->prioritas }}</strong></p>
                         </div>
-
-                        <div class="d-flex border-top">
-                            <small class="flex-fill text-center border-end py-2">
-                                <a href="{{ route('kategori.edit', $item->kategori_id) }}" 
-                                   class="btn btn-sm btn-primary px-3 border-end" 
-                                   style="border-radius: 30px 0 0 30px;">
-                                    <i class="fas fa-edit me-1"></i> Edit
-                                </a>
-                            </small>
-                            <small class="flex-fill text-center py-2">
-                                <form action="{{ route('kategori.destroy', $item->kategori_id) }}" method="POST" 
-                                      onsubmit="return confirm('Yakin ingin menghapus kategori ini?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn-sm btn-danger px-3" 
-                                            style="border-radius: 0 30px 30px 0;">
-                                        <i class="fas fa-trash-alt me-1"></i> Hapus
-                                    </button>
-                                </form>
-                            </small>
-                        </div>
+                        @auth
+                            @if(Auth::user()->role === 'admin')
+                                <div class="d-flex border-top">
+                                    <small class="flex-fill text-center border-end py-2">
+                                        <a href="{{ route('kategori.edit', $item->kategori_id) }}" 
+                                        class="btn btn-sm btn-primary px-3 border-end" 
+                                        style="border-radius: 30px 0 0 30px;">
+                                            <i class="fas fa-edit me-1"></i> Edit
+                                        </a>
+                                    </small>
+                                    <small class="flex-fill text-center py-2">
+                                        <form action="{{ route('kategori.destroy', $item->kategori_id) }}" method="POST" 
+                                            onsubmit="return confirm('Yakin ingin menghapus kategori ini?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-sm btn-danger px-3" 
+                                                    style="border-radius: 0 30px 30px 0;">
+                                                <i class="fas fa-trash-alt me-1"></i> Hapus
+                                            </button>
+                                        </form>
+                                    </small>
+                                </div>
+                            @endif
+                        @endauth
                     </div>
                 </div>
             @empty

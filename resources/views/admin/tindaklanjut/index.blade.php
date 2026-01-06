@@ -19,7 +19,7 @@
     @endif
 
     {{-- BAR ATAS: PAGINATE + SEARCH + CLEAR + TAMBAH --}}
-    <div class="d-flex justify-content-between align-items-center flex-wrap px-4 mb-4">
+    <div class="d-flex justify-content-center align-items-center flex-wrap px-4 mb-4">
 
         {{-- Pagination kiri --}}
         <div class="mb-2">
@@ -47,12 +47,16 @@
             </a>
         </form>
 
-        {{-- Tambah Tindak Lanjut --}}
-        <div class="mb-2">
-            <a href="{{ route('tindaklanjut.create') }}" class="btn btn-success text-white">
-                <i class="fas fa-plus-circle me-1"></i> Tambah Tindak Lanjut
-            </a>
-        </div>
+        @auth
+            @if(Auth::user()->role === 'admin')
+                {{-- Tambah Tindak Lanjut --}}
+                <div class="mb-2">
+                    <a href="{{ route('tindaklanjut.create') }}" class="btn btn-success text-white">
+                        <i class="fas fa-plus-circle me-1"></i> Tambah Tindak Lanjut
+                    </a>
+                </div>
+            @endif
+        @endauth
 
     </div>
     {{-- END BAR ATAS --}}
@@ -80,36 +84,40 @@
                                 <strong>{{ $item->catatan ?? '-' }}</strong>
                             </p>
                         </div>
+                        
+                        @auth
+                            @if(Auth::user()->role === 'admin')
+                                {{-- Button Edit & Delete --}}
+                                <div class="d-flex justify-content-center align-items-center gap-3 py-3 border-top">
 
-                        {{-- Button Edit & Delete --}}
-                        <div class="d-flex justify-content-center align-items-center gap-3 py-3 border-top">
-
-                            {{-- EDIT --}}
-                            <a href="{{ route('tindaklanjut.edit', $item->tindak_id) }}"
-                                class="btn btn-sm btn-primary px-3"
-                                style="border-radius: 30px;">
-                                <i class="fas fa-edit me-1"></i> Edit
-                            </a>
-
-                            {{-- DETAIL (TENGAH) --}}
-                            <a href="{{ route('tindaklanjut.show', $item->tindak_id) }}"
-                                class="btn btn-primary btn-sm mb-1"
-                                style="border-radius: 50%; width:45px; height:45px; display:flex; justify-content:center; align-items:center;">
-                                    <i class="fas fa-eye"></i>
-                            </a>
-
-                            {{-- DELETE --}}
-                            <form action="{{ route('tindaklanjut.destroy', $item->tindak_id) }}" method="POST"
-                                onsubmit="return confirm('Yakin ingin menghapus data tindak lanjut ini?')">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit"
-                                        class="btn btn-sm btn-danger px-3"
+                                    {{-- EDIT --}}
+                                    <a href="{{ route('tindaklanjut.edit', $item->tindak_id) }}"
+                                        class="btn btn-sm btn-primary px-3"
                                         style="border-radius: 30px;">
-                                    <i class="fas fa-trash-alt me-1"></i> Hapus
-                                </button>
-                            </form>
-                        </div>
+                                        <i class="fas fa-edit me-1"></i> Edit
+                                    </a>
+
+                                    {{-- DETAIL (TENGAH) --}}
+                                    <a href="{{ route('tindaklanjut.show', $item->tindak_id) }}"
+                                        class="btn btn-primary btn-sm mb-1"
+                                        style="border-radius: 50%; width:45px; height:45px; display:flex; justify-content:center; align-items:center;">
+                                            <i class="fas fa-eye"></i>
+                                    </a>
+
+                                    {{-- DELETE --}}
+                                    <form action="{{ route('tindaklanjut.destroy', $item->tindak_id) }}" method="POST"
+                                        onsubmit="return confirm('Yakin ingin menghapus data tindak lanjut ini?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit"
+                                                class="btn btn-sm btn-danger px-3"
+                                                style="border-radius: 30px;">
+                                            <i class="fas fa-trash-alt me-1"></i> Hapus
+                                        </button>
+                                    </form>
+                                </div>
+                            @endif
+                        @endauth
                     </div>
                 </div>
             @empty

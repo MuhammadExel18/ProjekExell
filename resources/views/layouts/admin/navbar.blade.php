@@ -56,19 +56,9 @@
 
                 <div class="dropdown-menu fade-down m-0">
                     <a href="{{ route('pengaduan.index') }}" class="dropdown-item">Data Pengaduan</a>
+                    <a href="{{ route('kategori.index') }}" class="dropdown-item"> Kategori Pengaduan</a>
+                    <a href="{{ route('tindaklanjut.index') }}" class="dropdown-item">  Tindak Lanjut </a>
                     <a href="{{ route('penilaianlayanan.index') }}" class="dropdown-item">Penilaian Layanan</a>
-                    {{-- ADMIN ONLY --}}
-                    @auth
-                        @if(Auth::user()->role === 'admin')
-                            <a href="{{ route('kategori.index') }}" class="dropdown-item">
-                                Kategori Pengaduan
-                            </a>
-
-                            <a href="{{ route('tindaklanjut.index') }}" class="dropdown-item">
-                                Tindak Lanjut
-                            </a>
-                        @endif
-                    @endauth
                 </div>
             </div>
 
